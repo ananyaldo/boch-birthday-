@@ -179,4 +179,46 @@ const grid=document.getElementById('starGrid');wishes.forEach((w,i)=>{let b=docu
 function saveWish(){const v=document.getElementById('hisWish').value.trim();if(!v){toast('Write your wish first ♡');return}localStorage.setItem('boch-little-wish',v);toast('Wish saved on this device ♡')}
 function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCoG-Xec7kIuF9ni764qJJkMVvxt6IXnmE",
+  authDomain: "boch-birthday.firebaseapp.com",
+  projectId: "boch-birthday",
+  storageBucket: "boch-birthday.firebasestorage.app",
+  messagingSenderId: "62783219817",
+  appId: "1:62783219817:web:1eea468baea666819d5af8",
+  measurementId: "G-0W7KTLD6E5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.saveWish = async function() {
+  const v = document.getElementById('hisWish').value.trim();
+
+  if (!v) {
+    toast('Write your wish first ♡');
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, 'wishes'), {
+      message: v
+    });
+
+    toast('Your wish has been sent ♡');
+  } catch (error) {
+    console.error(error);
+    toast('Could not send wish. Try again ♡');
+  }
+};
+</script>
 </body></html>
