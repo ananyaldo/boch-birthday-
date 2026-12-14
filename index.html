@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Boch ♡</title>
+<style>
+:root{--ink:#fffaf4;--muted:#d8c8b9;--brown:#1b100d;--accent:#d9b99b}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#120b09;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body{overflow-x:hidden}.page{display:none;min-height:100svh;padding:28px 20px 34px;position:relative;align-items:center;justify-content:center;text-align:center;flex-direction:column;isolation:isolate}
+.page.active{display:flex;animation:fade .7s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,p{margin-top:0}h1{font-size:clamp(2rem,8vw,4rem);font-weight:400;letter-spacing:.02em}h2{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:400}
+p{line-height:1.75}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#d7c3b1}
+button{border:1px solid #bda18a;background:#e8d8c8;color:#281912;padding:13px 23px;border-radius:999px;font:600 14px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;margin:8px}
+button:disabled{opacity:.45;cursor:default}.subtle{color:var(--muted);font-size:14px}
+.welcome{background:linear-gradient(#130b09aa,#130b09c9),url('assets/brown-abstract.jpg') center/cover}
+.welcome h1{max-width:700px;text-shadow:0 3px 25px #000}
+.voicebox{margin:18px auto 8px;padding:16px;border:1px solid #cdb59f66;border-radius:18px;background:#1b100d99;max-width:360px;width:100%}
+audio{width:100%;height:38px}.musicnote{font:12px Arial,sans-serif;color:#d7c3b1;margin-top:8px}
+.cakepage{background:radial-gradient(ellipse at center,#38251b,#120b09 75%)}
+.cake-wrap{position:relative;width:min(82vw,390px);margin:10px auto 18px}
+.cake-wrap img{width:100%;height:auto;display:block;border-radius:8px}
+.candle{position:absolute;left:50%;top:10%;transform:translateX(-50%);width:13px;height:67px;border-radius:5px;background:repeating-linear-gradient(135deg,#f5e9d9 0 6px,#c69c7c 6px 10px);box-shadow:0 0 12px #0008}
+.flame{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:18px;height:25px;border-radius:60% 40% 60% 40%;background:radial-gradient(ellipse at 50% 70%,#fff6bd 0 18%,#ffb44f 45%,#ed642a 75%,transparent 77%);filter:drop-shadow(0 0 10px #ff9a42);animation:flicker .55s infinite alternate}
+@keyframes flicker{to{transform:translateX(-50%) rotate(7deg) scale(.9)}}
+.candle.out .flame{display:none}.cake-wrap.cut img{animation:cut .8s ease forwards}
+@keyframes cut{to{transform:rotate(-2deg) scale(.97);filter:brightness(1.12)}}
+.stars{background:linear-gradient(#08070699,#080706aa),url('assets/starry-sky.jpg') center/cover}
+.star-instruction{font:14px Arial,sans-serif;letter-spacing:.04em;margin-bottom:24px}
+.star-grid{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:clamp(12px,4vw,25px);width:min(92vw,520px)}
+.star{background:transparent;border:0;padding:4px;margin:0;color:#f4d7a7;font-size:clamp(30px,8vw,48px);text-shadow:0 0 18px #f5d9a5;animation:twinkle 1.7s infinite alternate}
+.star:nth-child(3n){color:#e5b5a8;animation-delay:.4s}.star:nth-child(2n){color:#d8c9ed;animation-delay:.8s}
+@keyframes twinkle{to{transform:scale(1.14);filter:brightness(1.5)}}
+#wishReveal{max-width:560px;min-height:72px;margin:24px auto 0;color:#fff5e9;font-size:clamp(17px,4vw,22px);line-height:1.6}
+.letter{background:radial-gradient(ellipse at 50% 0%,#38251c,#1b100d 60%);text-align:left;align-items:stretch;padding:48px clamp(22px,7vw,80px)}
+.letter .letter-inner{max-width:760px;margin:auto;width:100%}.letter h2{text-align:center;margin-bottom:30px;color:#fff}.letter p{font:17px/1.85 Arial,sans-serif;color:#fff;margin:0 0 18px;white-space:pre-line}
+.photo{background:#100b09;padding:0}.photo img{width:min(100%,520px);max-height:85svh;object-fit:contain;display:block;filter:grayscale(1)}
+.wishpage{background:linear-gradient(#120b09cc,#120b09ee),url('assets/dark-stars.jpg') center/cover}
+.wish-card{width:min(92vw,540px);padding:26px 22px;border:1px solid #7b5d48;border-radius:18px;background:#241812dd}
+textarea{width:100%;min-height:145px;resize:vertical;background:#160f0c;border:1px solid #735844;border-radius:12px;padding:14px;color:#fff;font:16px/1.6 Arial,sans-serif;outline:none}
+textarea::placeholder{color:#a89585}.final{background:radial-gradient(ellipse at center,#3a251a,#130b09 72%)}
+.final p{max-width:650px;font-size:clamp(17px,4vw,21px);line-height:1.9}
+.nav{position:fixed;bottom:12px;left:0;right:0;display:flex;justify-content:center;z-index:10;pointer-events:none}
+.nav button{pointer-events:auto;background:#e8d8c8dd;padding:10px 19px}
+#toast{position:fixed;left:50%;bottom:68px;transform:translateX(-50%);z-index:20;background:#eadacb;color:#241710;padding:10px 16px;border-radius:20px;font:13px Arial,sans-serif;display:none;max-width:90vw}
+@media(min-width:700px){.page{padding:44px}.letter{padding-top:60px;padding-bottom:60px}}
+</style>
+</head>
+<body>
+<!-- Music starts after the first user tap because browsers block autoplay. -->
+<div id="musicPlayer" style="position:fixed;top:10px;right:10px;z-index:50;width:190px;background:#21150f;border:1px solid #8c7059;border-radius:12px;padding:7px;color:#f8eee4;font:11px Arial,sans-serif;text-align:center">
+  <div style="margin-bottom:5px">Background song ♫</div>
+  <iframe id="music" title="Birthday background music" width="174" height="98"
+  src="https://www.youtube-nocookie.com/embed/0x0_rLGId3Y?enablejsapi=1&autoplay=0&loop=1&playlist=0x0_rLGId3Y&controls=1&playsinline=1"
+  allow="autoplay; encrypted-media; picture-in-picture" style="border:0;border-radius:7px"></iframe>
+</div>
+
+<section class="page welcome active" id="p0">
+ <div class="eyebrow">A little surprise, made for you</div>
+ <h1>Happy Birthday, Boch ♡</h1>
+ <p class="subtle">A little corner of the world, just for your day.</p>
+ <div class="voicebox">
+   <div class="eyebrow" style="margin-bottom:10px">A voice note from me</div>
+   <audio controls preload="metadata"><source src="assets/your-voice.m4a" type="audio/mp4"></audio>
+   <div class="musicnote">Tap play to hear my message. Background music starts when you enter.</div>
+ </div>
+ <button onclick="startExperience()">Open your surprise ♡</button>
+</section>
+
+<section class="page cakepage" id="p1">
+ <div class="eyebrow">A birthday tradition</div><h2>Make a little wish ♡</h2>
+ <div class="cake-wrap" id="cakeWrap">
+  <img src="assets/cake.jpg" alt="The birthday cake">
+  <div class="candle" id="candle"><div class="flame"></div></div>
+ </div>
+ <button id="blowBtn" onclick="blowCandle()">Blow out the candle</button>
+ <button id="cutBtn" style="display:none" onclick="cutCake()">Cut the Cake ♡</button>
+ <p class="subtle" id="cakeHint">Tap the candle to put out the flame.</p>
+ <div id="cakeMessage" style="display:none;max-width:560px">
+  <h2>Congratulations! 🎉</h2><p>You just unlocked unlimited cake calories. No refunds!</p>
+ </div>
+</section>
+
+<section class="page stars" id="p2">
+ <div class="eyebrow">Ten little wishes</div><h2>For you ✦</h2>
+ <div class="star-instruction">Tap a Star to Reveal a Little Wish ✨</div>
+ <div class="star-grid" id="starGrid"></div>
+ <div id="wishReveal" aria-live="polite">Choose a star to reveal a wish.</div>
+</section>
+
+<section class="page letter" id="p3"><div class="letter-inner">
+ <div class="eyebrow" style="text-align:center">A letter for you · 01</div><h2>The Unexpected Chapter</h2>
+ <p>Before you came into my life, I had almost stopped believing that I could ever feel this way again. My past had taught me to be careful with my heart, to keep my expectations low, and to build walls around the feelings I didn't want to experience again. Somewhere along the way, I convinced myself that being alone was easier than risking getting hurt.</p>
+ <p>But then, unexpectedly, you happened.</p>
+ <p>You never made me feel like I had to rush into anything or prove what I felt. You simply gave me time, patience, and a kind of care that slowly made me feel comfortable being myself again. Without making big promises, you showed me through the little things that not every connection has to end in disappointment. And perhaps that's what makes you so special to me. You came into my life so unexpectedly, yet somehow became someone I never knew I needed this much.</p>
+</div></section>
+
+<section class="page letter" id="p4"><div class="letter-inner">
+ <div class="eyebrow" style="text-align:center">A letter for you · 02</div><h2>What You Mean to Me</h2>
+ <p>I don't think you realise how much your little efforts mean to me. The way you listen to my random, silly stories, remember the little things, encourage me, and make time for me — all of it matters more than I can explain.</p>
+ <p>You have been there on days when I couldn't even understand my own feelings. When I doubted myself, you reminded me that I was capable of more than I thought. You encourage me to focus on my studies, think about my future, and keep becoming a better version of myself. And that's something I genuinely admire about you. You don't just make me happy; you inspire me to grow.</p>
+ <p>Even with the distance between us, you somehow make your presence feel close. You remind me that support isn't always about being physically beside someone. Sometimes, it's in a few reassuring words, a little encouragement, or simply knowing that someone is there.</p>
+ <p>Thank you for making ordinary days feel special, for bringing laughter into moments that needed it, and for making me feel valued without having to ask for it. I hope you know that your efforts never go unnoticed. I appreciate you more than these words could ever fully express.</p>
+</div></section>
+
+<section class="page letter" id="p5"><div class="letter-inner">
+ <div class="eyebrow" style="text-align:center">A letter for you · 03</div><h2>On Your Special Day</h2>
+ <p>And today, on your birthday, I wish all the beautiful things in life find their way to you. May you achieve everything you've been working so hard for. May your dreams become plans, and may those plans turn into beautiful realities. I hope you always have good people around you, genuine reasons to smile, and countless moments that make you grateful for the life you're living.</p>
+ <p>May God protect you, guide you through every difficult chapter, and bless you with the happiness, peace, and success you truly deserve. I hope you never lose the kindness in your heart or the determination that makes you who you are. And whenever life gets a little difficult, I hope you remember that you don't have to figure everything out all at once.</p>
+ <p>Thank you for being an unexpected but beautiful part of my life. Thank you for your patience, your support, and for giving me reasons to believe that something good can still happen when you least expect it.</p>
+ <p><strong>Happy Birthday, Boch. I hope this new chapter brings you closer to everything your heart wishes for. You deserve so much goodness, today and in all the days ahead. ♡</strong></p>
+</div></section>
+
+<section class="page photo" id="p6">
+ <img src="assets/couple-photo.webp" alt="A black and white photo of the two of you">
+ <p class="subtle" style="padding:16px 20px 28px">One little memory, just for us. ♡</p>
+</section>
+
+<section class="page wishpage" id="p7">
+ <div class="eyebrow">Your turn</div><h2>His Little Wish ♡</h2>
+ <p class="subtle">Before you leave, there's one little thing I'd love to know...</p>
+ <div class="wish-card">
+  <p style="margin-bottom:14px">If you could wish for one thing right now, what would it be?</p>
+  <textarea id="hisWish" placeholder="Write your little wish here..."></textarea>
+  <button onclick="saveWish()">Send My Wish ♡</button>
+  <p class="subtle" style="font-size:12px;margin:10px 0 0">This preview saves the wish on this device. Online sharing setup is needed for it to appear on another device.</p>
+ </div>
+</section>
+
+<section class="page final" id="p8">
+ <div class="eyebrow">A little wish from me</div><h2>For all the chapters ahead ♡</h2>
+ <p>We've got a long way to go, so many chapters to unfold and countless memories yet to make. Life won't always be easy, but let's make it a little easier for each other. Let's grow, learn, laugh, and figure things out together. Here's to a long, beautiful journey ahead — with you. ♡</p>
+ <div class="eyebrow">Happy Birthday, Boch</div>
+</section>
+
+<div class="nav"><button id="nextBtn" onclick="nextPage()" style="display:none">Next page →</button></div>
+<div id="toast"></div>
+<script>
+const wishes=[
+"May you collect moments that make you smile for years to come.",
+"Hope life gives you a thousand reasons to smile",
+"May every little thing you've wished for find its way to you",
+"Thank you for being my unexpected happiness",
+"May God be kinder to you than life has ever been, and bless you with all the happiness you deserve",
+"Thank you for making life feel lighter",
+"You didn't just become a part of my life, you reminded me that life could still surprise me with something beautiful",
+"May life surprise you with beautiful things you never even knew to wish for",
+"Funny how a random '🤮' can turn into such a beautiful chapter",
+"rat e jodi late korsooo naaa tarpore deikho😬"
+];
+let current=0, candleOut=false, cut=false;
+const pages=[...document.querySelectorAll('.page')], nextBtn=document.getElementById('nextBtn');
+function showPage(n){current=Math.max(0,Math.min(8,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));nextBtn.style.display=current===0||current===8?'none':'inline-block';nextBtn.textContent=current===7?'Read my final wish →':'Next page →';window.scrollTo(0,0)}
+function nextPage(){if(current===1&&!cut){toast('First blow out the candle and cut the cake!');return}showPage(current+1)}
+function startExperience(){showPage(1)}
+function blowCandle(){if(candleOut)return;candleOut=true;document.getElementById('candle').classList.add('out');document.getElementById('blowBtn').style.display='none';document.getElementById('cutBtn').style.display='inline-block';document.getElementById('cakeHint').textContent='The candle is out. Now it is time for cake!'}
+function cutCake(){if(cut)return;cut=true;document.getElementById('cakeWrap').classList.add('cut');document.getElementById('cutBtn').style.display='none';document.getElementById('cakeHint').style.display='none';document.getElementById('cakeMessage').style.display='block';confetti()}
+function confetti(){for(let i=0;i<45;i++){let e=document.createElement('i');e.textContent=['✦','✧','♡','•'][i%4];e.style.cssText=`position:fixed;z-index:30;left:${Math.random()*100}vw;top:-20px;color:${['#e8c6a7','#f4e5d3','#d7b6ad'][i%3]};font-size:${12+Math.random()*18}px;pointer-events:none;animation:fall ${2+Math.random()*2}s linear forwards`;document.body.append(e);setTimeout(()=>e.remove(),4300)}}
+const style=document.createElement('style');style.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}';document.head.append(style);
+const grid=document.getElementById('starGrid');wishes.forEach((w,i)=>{let b=document.createElement('button');b.className='star';b.textContent='★';b.setAttribute('aria-label','Reveal wish '+(i+1));b.onclick=()=>{document.getElementById('wishReveal').textContent=w;document.getElementById('wishReveal').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450})};grid.append(b)});
+function saveWish(){const v=document.getElementById('hisWish').value.trim();if(!v){toast('Write your wish first ♡');return}localStorage.setItem('boch-little-wish',v);toast('Wish saved on this device ♡')}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+</script>
+</body></html>
