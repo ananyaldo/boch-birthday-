@@ -49,11 +49,11 @@ textarea::placeholder{color:#a89585}.final{background:radial-gradient(ellipse at
 </head>
 <body>
 <!-- Music starts after the first user tap because browsers block autoplay. -->
-<div id="musicPlayer" style="position:fixed;top:10px;right:10px;z-index:50;width:190px;background:#21150f;border:1px solid #8c7059;border-radius:12px;padding:7px;color:#f8eee4;font:11px Arial,sans-serif;text-align:center">
-  <div style="margin-bottom:5px">Background song ♫</div>
-  <iframe id="music" title="Birthday background music" width="174" height="98"
-  src="https://www.youtube-nocookie.com/embed/0x0_rLGId3Y?enablejsapi=1&autoplay=0&loop=1&playlist=0x0_rLGId3Y&controls=1&playsinline=1"
-  allow="autoplay; encrypted-media; picture-in-picture" style="border:0;border-radius:7px"></iframe>
+<!-- Hidden background music -->
+<div id="musicPlayer" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;left:-9999px;top:-9999px">
+  <iframe id="music" title="Background music" width="1" height="1"
+  src="https://www.youtube-nocookie.com/embed/0x0_rLGId3Y?enablejsapi=1&autoplay=0&loop=1&playlist=0x0_rLGId3Y&controls=0&playsinline=1"
+  allow="autoplay; encrypted-media; picture-in-picture" style="border:0"></iframe>
 </div>
 
 <section class="page welcome active" id="p0">
